@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>belanjaonline</title>
+<meta name="claude:search" content="belanjaonline adalah contoh toko online berbahasa Indonesia dengan tulisan besar dan alur sederhana. Cari produk, masukkan ke keranjang, isi alamat, pilih cara bayar, lalu lihat pesanan.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: header + pencarian, kategori, grid produk; satu kolom di ponsel */
+:root{--bg:#f4f8f7;--card:#fff;--fg:#12211f;--muted:#4c615e;--line:#c9d8d5;--accent:#0b6b5f;--on:#fff;--tint:#e0efec;--price:#a3300f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1716;--card:#172422;--fg:#eaf3f1;--muted:#a8bebb;--line:#31453f;--accent:#5ecdbb;--on:#06201c;--tint:#1d332f;--price:#ffb199;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1716;--card:#172422;--fg:#eaf3f1;--muted:#a8bebb;--line:#31453f;--accent:#5ecdbb;--on:#06201c;--tint:#1d332f;--price:#ffb199;color-scheme:dark}
+html{font-size:18px}html.big{font-size:22px}
+body{background:var(--bg);color:var(--fg);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+.wrap{max-width:960px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px}
+header{background:var(--card);border-bottom:2px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.brand{font-size:1.6rem;font-weight:800;color:var(--accent);text-decoration:none;margin-right:auto}
+button,.btn{font:inherit;font-weight:700;min-height:52px;padding:8px 18px;border-radius:10px;border:2px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary{background:var(--accent);color:var(--on)}
+:focus-visible{outline:4px solid var(--price);outline-offset:2px}
+input,textarea{font:inherit;width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+h1{font-size:1.5rem;margin:12px 0}h2{font-size:1.1rem;margin:0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr))}
+.box{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.item{display:flex;flex-direction:column;gap:8px}
+.item h2{flex:1}
+.pic{font-size:4.5rem;line-height:1.6;text-align:center;background:var(--tint);border-radius:10px}
+.price{color:var(--price);font-weight:800;font-size:1.2rem}
+.muted{color:var(--muted)}
+.chips button[aria-pressed="true"],label.pay:has(:checked){background:var(--accent);color:var(--on)}
+label{display:block;font-weight:700;margin:12px 0 4px}
+label.pay{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:12px}
+label.pay input{width:24px;min-height:24px}
+.stack{display:grid;gap:12px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:500px;margin:auto;background:var(--fg);color:var(--bg);padding:14px;border-radius:10px;font-weight:700;text-align:center}
+.note{background:var(--tint);text-align:center;font-size:.85rem;padding:6px 16px}
+</style>
+<div class="note">Toko contoh: tidak ada pembayaran atau pengiriman sungguhan.</div>
+<header><div class="wrap row">
+<a class="brand" href="#beranda">belanjaonline</a>
+<button id="size" aria-pressed="false">Huruf besar</button>
+<a class="btn" href="#bantuan">Bantuan</a>
+<a class="btn" href="#pesanan">Pesanan saya</a>
+<a class="btn primary" href="#keranjang"><span>🛒 Keranjang (<span id="count">0</span>)</span></a>
+</div></header>
+<main class="wrap" id="app"></main>
+<div id="toast" role="status" hidden></div>
+<script>
+const P=[
+[1,'Beras pulen 5 kg','Dapur',75000,'🍚','Beras putih pulen, kemasan 5 kilogram.'],
+[2,'Minyak goreng 2 liter','Dapur',38000,'🛢️','Minyak goreng kelapa sawit dalam kemasan isi ulang.'],
+[3,'Telur ayam 1 kg','Dapur',29000,'🥚','Sekitar 16 butir telur segar.'],
+[4,'Kaos katun polos','Pakaian',55000,'👕','Bahan katun lembut. Ukuran dapat ditulis di catatan.'],
+[5,'Sandal empuk anti licin','Pakaian',42000,'🩴','Alas empuk dan tidak licin, nyaman untuk di rumah.'],
+[6,'Earphone kabel','Elektronik',35000,'🎧','Colokan 3,5 mm, dilengkapi mikrofon.'],
+[7,'Lampu LED 10 watt','Elektronik',18000,'💡','Cahaya putih terang dan hemat listrik.'],
+[8,'Sabun mandi cair','Kesehatan',24000,'🧴','Isi 450 ml dengan wangi segar.'],
+[9,'Masker 50 lembar','Kesehatan',20000,'😷','Masker sekali pakai tiga lapis.']];
+const ONGKIR=10000,$=s=>document.querySelector(s),rp=n=>'Rp'+n.toLocaleString('id-ID');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let cart=load('cart',{}),orders=load('orders',[]),q='',cat='Semua',t;
+const find=id=>P.find(p=>p[0]==id);
+const sub=()=>Object.entries(cart).reduce((s,[i,n])=>s+find(i)[3]*n,0);
+function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(t);t=setTimeout(()=>e.hidden=true,2500)}
+function count(){$('#count').textContent=Object.values(cart).reduce((a,b)=>a+b,0);save('cart',cart)}
+function add(id,d=1){cart[id]=(cart[id]||0)+d;if(cart[id]<1)delete cart[id];count()}
+function list(){
+ const r=P.filter(p=>(cat=='Semua'||p[2]==cat)&&p[1].toLowerCase().includes(q.toLowerCase()));
+ $('#list').innerHTML=r.map(p=>`<article class="box item"><div class="pic" aria-hidden="true">${p[4]}</div><h2>${p[1]}</h2><div class="price">${rp(p[3])}</div><a class="btn" href="#produk-${p[0]}">Lihat rincian</a><button class="primary" data-add="${p[0]}">+ Keranjang</button></article>`).join('')||'<p>Barang tidak ditemukan. Coba kata lain, atau tekan "Semua".</p>';
+}
+const back='<a class="btn" href="#beranda">← Kembali belanja</a>';
+function view(){
+ const h=location.hash.slice(1),a=$('#app');
+ if(h.startsWith('produk-')&&find(h.slice(7))){const p=find(h.slice(7));
+  a.innerHTML=`${back}<div class="box stack" style="margin-top:12px"><div class="pic" aria-hidden="true">${p[4]}</div><h1>${p[1]}</h1><div class="price">${rp(p[3])}</div><p>${p[5]}</p><button class="primary" data-add="${p[0]}">+ Masukkan ke keranjang</button><a class="btn" href="#keranjang">Lihat keranjang</a></div>`}
+ else if(h=='keranjang'){const e=Object.entries(cart);
+  a.innerHTML=`${back}<h1>Keranjang</h1>`+(e.length?`<div class="stack">${e.map(([i,n])=>{const p=find(i);return `<div class="box row"><span style="font-size:2.5rem">${p[4]}</span><div style="flex:1;min-width:10rem"><h2>${p[1]}</h2><div class="price">${rp(p[3]*n)}</div></div><button data-min="${i}" aria-label="Kurangi ${p[1]}">−</button><strong>${n}</strong><button data-plus="${i}" aria-label="Tambah ${p[1]}">+</button></div>`}).join('')}<div class="box">Harga barang: ${rp(sub())}<br>Ongkos kirim: ${rp(ONGKIR)}<div class="price">Total: ${rp(sub()+ONGKIR)}</div></div><a class="btn primary" href="#bayar">Lanjut isi alamat →</a></div>`:'<p>Keranjang masih kosong.</p>')}
+ else if(h=='bayar'&&Object.keys(cart).length){const u=load('user',{});
+  a.innerHTML=`<a class="btn" href="#keranjang">← Kembali ke keranjang</a><h1>Alamat dan pembayaran</h1><form id="form" class="box"><label for="nama">Nama penerima</label><input id="nama" required autocomplete="name" value="${esc(u.nama||'')}"><label for="hp">Nomor HP</label><input id="hp" type="tel" required pattern="[0-9+ \\-]{8,16}" title="Isi 8 sampai 16 angka" autocomplete="tel" value="${esc(u.hp||'')}"><label for="alamat">Alamat lengkap</label><textarea id="alamat" required rows="3">${esc(u.alamat||'')}</textarea><label for="catatan">Catatan (boleh dikosongkan)</label><input id="catatan"><h2 style="margin-top:16px">Cara bayar</h2>${['Bayar di tempat (COD)','Transfer bank','Dompet digital'].map((m,i)=>`<label class="pay"><input type="radio" name="bayar" value="${m}" ${i?'':'checked'}>${m}</label>`).join('')}<p class="price">Total: ${rp(sub()+ONGKIR)}</p><button class="primary" style="width:100%">Buat pesanan</button></form>`}
+ else if(h=='pesanan'||h=='sukses'){
+  a.innerHTML=`${back}<h1>${h=='sukses'?'✅ Pesanan berhasil dibuat':'Pesanan saya'}</h1><div class="stack">${orders.map(o=>`<div class="box"><h2>Pesanan ${o.no}</h2><div>${o.isi.map(esc).join('<br>')}</div><div class="price">${rp(o.total)}</div><div class="muted">${esc(o.bayar)} · Dikirim ke ${esc(o.nama)}, ${esc(o.alamat)}</div></div>`).join('')||'<p>Belum ada pesanan.</p>'}</div>`}
+ else if(h=='bantuan'){a.innerHTML=`${back}<h1>Cara belanja</h1><ol class="box" style="padding-left:2rem"><li>Cari barang, lalu tekan <b>+ Keranjang</b>.</li><li>Tekan <b>Keranjang</b> di bagian atas.</li><li>Tekan <b>Lanjut isi alamat</b>.</li><li>Pilih cara bayar, lalu tekan <b>Buat pesanan</b>.</li></ol><p>Tulisan terlalu kecil? Tekan <b>Huruf besar</b>.</p>`}
+ else{a.innerHTML=`<h1>Mau belanja apa hari ini?</h1><label for="q">Cari barang</label><input id="q" type="search" placeholder="Contoh: beras" value="${esc(q)}"><div class="row chips" style="margin-block:14px">${['Semua',...new Set(P.map(p=>p[2]))].map(c=>`<button data-cat="${c}" aria-pressed="${c==cat}">${c}</button>`).join('')}</div><div class="grid" id="list"></div>`;list()}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.add){add(d.add);toast('Sudah masuk keranjang: '+find(d.add)[1])}
+ if(d.plus||d.min){add(d.plus||d.min,d.plus?1:-1);view()}
+ if(d.cat){cat=d.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cat==cat));list()}
+ if(b.id=='size'){const on=document.documentElement.classList.toggle('big');b.setAttribute('aria-pressed',on);save('big',on)}
+});
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;list()}});
+document.addEventListener('submit',e=>{e.preventDefault();if(!Object.keys(cart).length)return;
+ const u={nama:$('#nama').value,hp:$('#hp').value,alamat:$('#alamat').value};save('user',u);
+ const note=$('#catatan').value;
+ orders.unshift({...u,no:'BO-'+Date.now().toString().slice(-6),total:sub()+ONGKIR,bayar:document.querySelector('[name=bayar]:checked').value,isi:[...Object.entries(cart).map(([i,n])=>n+' × '+find(i)[1]),...(note?['Catatan: '+note]:[])]});
+ save('orders',orders);cart={};count();location.hash='sukses'});
+addEventListener('hashchange',()=>{view();scrollTo(0,0)});
+if(load('big',false)){document.documentElement.classList.add('big');$('#size').setAttribute('aria-pressed','true')}
+count();view();
+</script>
+</body>
+</html>
