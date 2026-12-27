@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b806f">
+<title>BelanjaOnline — Temukan yang kamu cari</title>
+<style>
+:root{--green:#087f70;--green2:#05685d;--mint:#e7f5f1;--orange:#f36b36;--ink:#202b2a;--muted:#71807d;--line:#e5ece9;--bg:#f5f7f6;--white:#fff;--shadow:0 8px 24px #183c3210}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+.topline{background:#075f55;color:#eafff9;font-size:12px}.topline .inner{max-width:1200px;margin:auto;padding:7px 20px;display:flex;justify-content:space-between;gap:12px}
+header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px #102c2510}.head{max-width:1200px;margin:auto;padding:15px 20px;display:grid;grid-template-columns:220px minmax(220px,1fr) auto;gap:22px;align-items:center}
+.logo{font-size:26px;font-weight:900;letter-spacing:-1.2px;color:var(--green)}.logo span{color:var(--orange)}
+.search{display:flex;border:2px solid var(--green);border-radius:12px;overflow:hidden;height:46px;background:white}.search input{border:0;outline:0;padding:0 14px;min-width:0;flex:1}.search button{border:0;background:var(--green);color:white;padding:0 20px;font-weight:800}
+.head-actions{display:flex;gap:10px;align-items:center}.action{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 12px;font-weight:700}.cart{background:var(--green);color:white;border-color:var(--green)}
+.nav{max-width:1200px;margin:auto;padding:0 20px 12px;display:flex;gap:22px;color:#53615e;font-size:13px}.nav a:hover{color:var(--green)}
+main{max-width:1200px;margin:20px auto;padding:0 20px}.hero{display:grid;grid-template-columns:1.7fr 1fr;gap:14px}.banner{border-radius:18px;min-height:260px;padding:34px;overflow:hidden;position:relative;background:linear-gradient(115deg,#087f70,#36b99a);color:white;display:flex;align-items:center}.banner:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:6%;top:-70px;background:#ffffff20;box-shadow:0 0 0 35px #ffffff12,0 0 0 75px #ffffff0b}.banner-copy{position:relative;z-index:1;max-width:440px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;opacity:.85}.banner h1{font-size:34px;line-height:1.12;margin:10px 0}.banner p{margin:0 0 20px;color:#e4fff7}.pill{display:inline-flex;border:0;border-radius:9px;background:white;color:var(--green2);padding:11px 17px;font-weight:800}
+.side-promos{display:grid;gap:14px}.promo{border-radius:16px;padding:20px;display:flex;align-items:center;justify-content:space-between;overflow:hidden}.promo strong{display:block;font-size:17px}.promo small{color:#66736f}.promo .emoji{font-size:46px}.promo.one{background:#fff0e8}.promo.two{background:#e9f3ff}
+.section{margin-top:26px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:13px}.section h2{font-size:21px;margin:0;letter-spacing:-.4px}.section-head a{font-size:13px;color:var(--green);font-weight:800}
+.category-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.category{background:white;border:1px solid var(--line);border-radius:14px;padding:17px 10px;text-align:center;transition:.18s}.category:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#b7d9d0}.category .icon{font-size:32px;display:block;margin-bottom:7px}.category b{font-size:13px}
+.flash{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}.flash-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.flash-label{color:#ed5d32;font-weight:900;font-size:20px}.timer{background:#26312f;color:white;border-radius:6px;padding:4px 8px;font-weight:800;font-size:13px}.flash-products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.product{background:white;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0;transition:.18s}.product:hover{box-shadow:var(--shadow);transform:translateY(-2px)}.product-image{height:142px;border-radius:10px;background:linear-gradient(145deg,#e9f6f2,#f4f8f7);display:grid;place-items:center;font-size:66px;position:relative}.badge{position:absolute;left:0;top:10px;background:var(--orange);color:white;font-size:11px;font-weight:900;padding:4px 8px;border-radius:0 5px 5px 0}.product h3{font-size:14px;line-height:1.35;margin:10px 0 5px;min-height:38px}.price{color:#d84d2d;font-size:17px;font-weight:900}.old-price{font-size:11px;color:#98a29f;text-decoration:line-through;margin-left:5px}.sold{font-size:11px;color:var(--muted);margin-top:3px}.progress{height:5px;border-radius:9px;background:#edf0ef;margin-top:8px;overflow:hidden}.progress i{display:block;height:100%;background:var(--orange);border-radius:9px}
+.product-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.store-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.store{display:flex;align-items:center;gap:14px;background:white;border:1px solid var(--line);padding:16px;border-radius:14px}.store-icon{width:54px;height:54px;display:grid;place-items:center;background:var(--mint);border-radius:13px;font-size:29px;flex:none}.store strong{display:block}.store small{color:var(--muted)}
+.product button{width:100%;margin-top:10px;border:0;background:var(--green);color:white;border-radius:8px;padding:9px;font-weight:800}.product button:hover,.search button:hover{background:var(--green2)}
+footer{margin-top:42px;background:#153b35;color:#d8e9e4}.foot{max-width:1200px;margin:auto;padding:30px 20px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.foot h3{color:white;margin:0 0 10px}.foot p,.foot a{font-size:13px;color:#c1d4ce}.foot-links{display:grid;gap:7px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1d302c;color:white;padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);z-index:50;display:none}
+.cart-panel{position:fixed;right:18px;top:100px;width:min(360px,calc(100vw - 36px));background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 15px 45px #102c2530;padding:18px;z-index:40;display:none}.cart-panel.open{display:block}.cart-panel h3{margin:0 0 10px}.cart-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+@media(max-width:850px){.head{grid-template-columns:1fr auto;gap:12px}.search{grid-column:1/-1;grid-row:2}.nav{overflow:auto;white-space:nowrap}.hero{grid-template-columns:1fr}.side-promos{grid-template-columns:1fr 1fr}.category-grid{grid-template-columns:repeat(3,1fr)}.product-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.topline .inner{justify-content:center}.topline .inner span:last-child{display:none}.head{padding:11px 13px}.logo{font-size:23px}.head-actions .action:not(.cart){display:none}.nav{padding:0 13px 10px;gap:17px}main{padding:0 13px;margin-top:13px}.banner{min-height:225px;padding:23px}.banner h1{font-size:27px}.banner:after{right:-30%;}.side-promos{gap:9px}.promo{padding:13px}.promo .emoji{font-size:34px}.promo strong{font-size:14px}.promo small{font-size:11px}.category-grid{gap:8px}.category{padding:13px 5px}.category .icon{font-size:27px}.category b{font-size:12px}.flash{padding:13px}.flash-products{grid-template-columns:repeat(2,1fr);gap:9px}.product-grid{grid-template-columns:repeat(2,1fr);gap:9px}.product{padding:8px}.product-image{height:118px;font-size:55px}.store-grid{grid-template-columns:1fr}.foot{grid-template-columns:1fr;gap:18px}.section h2{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="topline"><div class="inner"><span>Belanja mudah, pilihan lebih banyak</span><span>Marketplace Indonesia · Versi pengembangan</span></div></div>
+<header>
+  <div class="head">
+    <a class="logo" href="#">belanja<span>online</span></a>
+    <form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Cari produk, kategori, atau toko..." aria-label="Cari produk"><button type="submit">Cari</button></form>
+    <div class="head-actions"><button class="action" onclick="showToast('Fitur akun akan dibuat pada tahap berikutnya.')">Masuk / Daftar</button><button class="action cart" id="cartButton">🛒 Keranjang (<span id="cartCount">0</span>)</button></div>
+  </div>
+  <nav class="nav"><a href="#kategori">Kategori</a><a href="#flash-sale">Flash Sale</a><a href="#rekomendasi">Rekomendasi</a><a href="#toko">Toko pilihan</a><a href="#bantuan">Pusat Bantuan</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="banner"><div class="banner-copy"><div class="eyebrow">BelanjaOnline pilihan hari ini</div><h1>Temukan kebutuhanmu, mulai dari sini.</h1><p>Jelajahi berbagai produk dari toko-toko pilihan dalam satu tempat.</p><a class="pill" href="#rekomendasi">Mulai belanja →</a></div></div>
+    <div class="side-promos">
+      <div class="promo one"><div><strong>Promo pilihan</strong><small>Temukan penawaran menarik</small></div><span class="emoji">🎁</span></div>
+      <div class="promo two"><div><strong>Toko lokal</strong><small>Dukung penjual Indonesia</small></div><span class="emoji">🏪</span></div>
+    </div>
+  </section>
+  <section class="section" id="kategori"><div class="section-head"><h2>Jelajahi kategori</h2><a href="#rekomendasi">Lihat produk →</a></div><div class="category-grid">
+    <a class="category" href="#rekomendasi" data-filter="Dapur"><span class="icon">🍳</span><b>Dapur</b></a>
+    <a class="category" href="#rekomendasi" data-filter="Pakaian"><span class="icon">👕</span><b>Pakaian</b></a>
+    <a class="category" href="#rekomendasi" data-filter="Elektronik"><span class="icon">🎧</span><b>Elektronik</b></a>
+    <a class="category" href="#rekomendasi" data-filter="Kesehatan"><span class="icon">🧴</span><b>Kesehatan</b></a>
+    <a class="category" href="#rekomendasi" data-filter="Rumah"><span class="icon">🏠</span><b>Rumah Tangga</b></a>
+    <a class="category" href="#rekomendasi" data-filter="Lainnya"><span class="icon">✨</span><b>Lainnya</b></a>
+  </div></section>
+  <section class="section" id="flash-sale"><div class="flash"><div class="flash-head"><span class="flash-label">⚡ FLASH SALE</span><span class="timer" id="timer">Berakhir dalam 05:00:00</span><a style="margin-left:auto;color:var(--green);font-size:13px;font-weight:800" href="#rekomendasi">Lihat semua →</a></div><div class="flash-products" id="flashProducts"></div></div></section>
+  <section class="section" id="rekomendasi"><div class="section-head"><h2>Rekomendasi untuk kamu</h2><a href="#rekomendasi" id="clearFilter">Lihat semua →</a></div><div class="product-grid" id="productGrid"></div></section>
+  <section class="section" id="toko"><div class="section-head"><h2>Toko pilihan</h2><a href="#toko">Jelajahi toko →</a></div><div class="store-grid">
+    <div class="store"><div class="store-icon">🥬</div><div><strong>Toko Segar Makmur</strong><small>Kebutuhan dapur · Contoh toko</small></div></div>
+    <div class="store"><div class="store-icon">👚</div><div><strong>Mode Harian</strong><small>Pakaian · Contoh toko</small></div></div>
+    <div class="store"><div class="store-icon">🔌</div><div><strong>Tekno Mart</strong><small>Elektronik · Contoh toko</small></div></div>
+  </div></section>
+</main>
+<footer><div class="foot"><div><h3 class="logo" style="color:white">belanja<span>online</span></h3><p>Marketplace Indonesia untuk menemukan produk dari berbagai toko. Saat ini halaman merupakan prototipe tampilan; akun, transaksi, pembayaran, dan pengiriman sungguhan belum diaktifkan.</p></div><div><h3>BelanjaOnline</h3><div class="foot-links"><a href="#kategori">Kategori produk</a><a href="#toko">Toko pilihan</a><a href="#bantuan">Pusat bantuan</a></div></div><div id="bantuan"><h3>Bantuan</h3><div class="foot-links"><a href="#bantuan">Cara belanja</a><a href="#bantuan">Hubungi kami</a><a href="#bantuan">Kebijakan layanan</a></div></div></div></footer>
+<div class="cart-panel" id="cartPanel"><h3>Keranjang belanja</h3><div id="cartItems">Keranjang masih kosong.</div><p style="font-size:12px;color:var(--muted)">Keranjang ini masih tersimpan di browser untuk demo.</p></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const products=[
+ {id:1,name:'Beras pulen 5 kg',cat:'Dapur',price:75000,old:89000,icon:'🍚',sold:128},
+ {id:2,name:'Minyak goreng 2 liter',cat:'Dapur',price:38000,old:45000,icon:'🛢️',sold:96},
+ {id:3,name:'Telur ayam 1 kg',cat:'Dapur',price:29000,old:34000,icon:'🥚',sold:210},
+ {id:4,name:'Kaos katun polos',cat:'Pakaian',price:55000,old:69000,icon:'👕',sold:75},
+ {id:5,name:'Sandal empuk anti licin',cat:'Pakaian',price:42000,old:52000,icon:'🩴',sold:61},
+ {id:6,name:'Earphone kabel',cat:'Elektronik',price:35000,old:49000,icon:'🎧',sold:143},
+ {id:7,name:'Lampu LED 10 watt',cat:'Elektronik',price:18000,old:25000,icon:'💡',sold:88},
+ {id:8,name:'Sabun mandi cair',cat:'Kesehatan',price:24000,old:30000,icon:'🧴',sold:102},
+ {id:9,name:'Masker 50 lembar',cat:'Kesehatan',price:20000,old:26000,icon:'😷',sold:57},
+ {id:10,name:'Botol minum 1 liter',cat:'Rumah',price:32000,old:40000,icon:'🧃',sold:42}
+];
+let cart=JSON.parse(localStorage.getItem('bo-cart')||'{}'),filter='Semua',query='';
+const money=n=>'Rp'+n.toLocaleString('id-ID');
+function showToast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.style.display='none',2400)}
+function productCard(p,flash=false){return `<article class="product"><div class="product-image"><span>${p.icon}</span>${flash?'<span class="badge">PROMO</span>':''}</div><h3>${p.name}</h3><div class="price">${money(p.price)} ${flash?`<span class="old-price">${money(p.old)}</span>`:''}</div><div class="sold">Terjual ${p.sold} · ${p.cat}</div>${flash?'<div class="progress"><i style="width:68%"></i></div>':''}<button data-add="${p.id}">+ Keranjang</button></article>`}
+function renderProducts(){const list=products.filter(p=>(filter==='Semua'||p.cat===filter)&&(p.name.toLowerCase().includes(query)||p.cat.toLowerCase().includes(query)));document.getElementById('productGrid').innerHTML=list.map(p=>productCard(p)).join('')||'<p>Produk tidak ditemukan.</p>'}
+function renderFlash(){document.getElementById('flashProducts').innerHTML=products.slice(0,4).map(p=>productCard(p,true)).join('')}
+function renderCart(){const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartCount').textContent=count;localStorage.setItem('bo-cart',JSON.stringify(cart));const entries=Object.entries(cart);document.getElementById('cartItems').innerHTML=entries.length?entries.map(([id,n])=>{const p=products.find(x=>x.id==id);return `<div class="cart-row"><span>${p.icon} ${p.name} × ${n}</span><b>${money(p.price*n)}</b></div>`}).join(''):'Keranjang masih kosong.'}
+document.addEventListener('click',e=>{const add=e.target.closest('[data-add]');if(add){const id=add.dataset.add;cart[id]=(cart[id]||0)+1;renderCart();showToast('Produk ditambahkan ke keranjang (demo).')}const cat=e.target.closest('[data-filter]');if(cat){filter=cat.dataset.filter;renderProducts()}});
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();query=document.getElementById('searchInput').value.trim().toLowerCase();renderProducts();document.getElementById('rekomendasi').scrollIntoView()});
+document.getElementById('searchInput').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderProducts()});
+document.getElementById('clearFilter').addEventListener('click',()=>{filter='Semua';query='';document.getElementById('searchInput').value='';renderProducts()});
+document.getElementById('cartButton').addEventListener('click',()=>document.getElementById('cartPanel').classList.toggle('open'));
+let seconds=18000;setInterval(()=>{seconds=seconds>0?seconds-1:18000;const h=String(Math.floor(seconds/3600)).padStart(2,'0'),m=String(Math.floor(seconds%3600/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');document.getElementById('timer').textContent=`Berakhir dalam ${h}:${m}:${s}`},1000);
+renderFlash();renderProducts();renderCart();
+</script>
+</body>
+</html>
